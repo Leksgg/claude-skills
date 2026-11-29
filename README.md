@@ -19,11 +19,14 @@ powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 
 Crea un enlace (junction) por skill en `%USERPROFILE%\.claude\skills\`. Los cambios en el repo se aplican sin reinstalar; las skills nuevas requieren volver a ejecutarlo. Para desinstalar, añade `-Uninstall` (solo quita los enlaces, nunca borra el repo).
 
-En macOS/Linux, un enlace simbólico por skill:
+En Linux y macOS, el equivalente es `scripts/install.sh`, que crea un enlace simbólico por skill en `~/.claude/skills/`:
 
 ```sh
-ln -s "$PWD/skills/caveman" ~/.claude/skills/caveman
+scripts/install.sh              # instalar
+scripts/install.sh --uninstall  # quitar solo los enlaces de este repo
 ```
+
+Igual que en Windows, no pisa una skill que ya exista con el mismo nombre: la salta y avisa.
 
 ## Evals
 
